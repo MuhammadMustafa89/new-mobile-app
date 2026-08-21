@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustafa Mobile ERP - Royal Edition</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Pro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-obsidian text-white">
+
+    <!-- ULTRA VIP FLOATING TOAST CONTAINER -->
+    <div id="toastContainer" class="toast-container-vip"></div>
+
+    <div class="d-flex" style="min-height: 100vh;">
+
+        
+        
+        <!-- LUXURY SIDEBAR -->
+        <aside class="sidebar p-3 d-flex flex-column border-end border-gold-subtle">
+            <div class="d-flex align-items-center gap-3 mb-4 px-2">
+                <div class="brand-logo-vip"><img src="logo.png" alt="image" height="60vh"></div>
+                <div>
+                    <h5 class="fw-bold m-0 text-gold-glow">MUSTAFA</h5>
+                    <small class="text-white-50 uppercase tracking-widest fs-xs">MOBILE STORE</small>
+                </div>
+            </div>
+
+            <nav class="nav flex-column gap-2">
+                <button class="nav-btn active" onclick="switchTab('billingTab', this)">
+                    <i class="fa-solid fa-cash-register me-3"></i> POS Counter
+                </button>
+                <button class="nav-btn" onclick="switchTab('inventoryTab', this)">
+                    <i class="fa-solid fa-boxes-stacked me-3"></i> Stock Inventory
+                </button>
+                <button class="nav-btn" onclick="switchTab('marketTab', this)">
+                    <i class="fa-solid fa-cart-shopping me-3"></i> Market Demand
+                </button>
+                <button class="nav-btn" onclick="switchTab('repairTab', this)">
+                    <i class="fa-solid fa-screwdriver-wrench me-3"></i> Repair Tracker
+                </button>
+                <button class="nav-btn" onclick="switchTab('dashboardTab', this)">
+                    <i class="fa-solid fa-chart-line me-3"></i> Admin Analytics
+                </button>
+            </nav>
+
+            <div class="mt-auto pt-4">
+                <button class="btn btn-gold-outline w-100 py-2" onclick="exportStockCSV()">
+                    <i class="fa-solid fa-file-csv me-2"></i> Export Data
+                </button>
+            </div>
+        </aside>
+        
+
+        <!-- MAIN WORKSPACE -->
+        <main class="flex-grow-1 p-4 main-content">
+            
+            <!-- HEADER -->
+            <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-gold-subtle">
+                <div>
+                    <h3 class="fw-bold m-0 text-gold-glow" id="pageTitle">POS Counter</h3>
+                    <small class="text-white-50">Manage sales, inventory, & customer receipts</small>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="royal-badge"><i class="fa-solid fa-crown me-2 text-warning"></i> ROYAL EDITION</span>
+                </div>
+            </header>
+
+            <!-- TAB 1: POS COUNTER -->
+            <div id="billingTab" class="tab-content active">
+                <div class="row g-3">
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4 d-flex flex-column justify-content-between" style="min-height: calc(100vh - 180px);">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-4 gap-3">
+                                    <h5 class="fw-bold text-gold m-0"><i class="fa-solid fa-receipt me-2"></i>Active Cart</h5>
+                                    
+                                    <!-- LIVE SEARCH INPUT -->
+                                    <div class="position-relative flex-grow-1" style="max-width: 420px;">
+                                        <div class="input-group search-box-vip">
+                                            <span class="input-group-text bg-transparent border-0 text-gold"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                            <input type="text" id="smartSearchInput" class="form-control bg-transparent text-white border-0 shadow-none" placeholder="Search product or IMEI..." oninput="handleLiveSearch(this.value)" autocomplete="off">
+                                        </div>
+                                        <div id="searchResultsDropdown" class="search-dropdown-vip"></div>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive" style="max-height: calc(100vh - 380px); overflow-y: auto;">
+                                    <table class="table table-dark table-hover align-middle custom-table-vip">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Category</th>
+                                                <th>IMEI / Details</th>
+                                                <th>Price</th>
+                                                <th class="text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="billTableBody">
+                                            <tr>
+                                                <td colspan="5" class="text-center text-white-50 py-5">Cart empty hai. Live search bar se item select karein.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row mt-auto g-3 pt-3 border-top border-gold-subtle align-items-center">
+                                <div class="col-md-3">
+                                    <label class="small text-white-50 mb-1 fw-bold">Discount (PKR)</label>
+                                    <input type="number" id="discountInput" class="form-control input-vip" value="0" oninput="calculateGrandTotal()">
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <small class="text-uppercase text-white-50 fw-bold d-block">Grand Total</small>
+                                            <h2 class="fw-bold m-0 text-gold-glow">PKR <span id="totalAmount">0</span></h2>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-whatsapp-vip fw-bold px-4 py-2" onclick="sendWhatsApp()">
+                                                <i class="fa-brands fa-whatsapp me-2 fs-5"></i> Send VIP Receipt
+                                            </button>
+                                            <button class="btn btn-gold-vip fw-bold px-4 py-2" onclick="printReceipt()">
+                                                <i class="fa-solid fa-print me-2 fs-5"></i> Print Invoice
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="glass-card p-4" style="min-height: calc(100vh - 180px);">
+                            <h5 class="fw-bold text-gold mb-4"><i class="fa-solid fa-user-gear me-2"></i>Customer Info</h5>
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-2 fw-bold">Customer Name</label>
+                                <input type="text" id="custName" class="form-control input-vip" placeholder="Walk-in Customer">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-2 fw-bold">WhatsApp Number</label>
+                                <input type="text" id="custPhone" class="form-control input-vip" placeholder="03XXXXXXXXX">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-2 fw-bold">Remaining Balance (Udhaar)</label>
+                                <input type="number" id="custUdhaar" class="form-control input-vip" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: INVENTORY -->
+            <div id="inventoryTab" class="tab-content">
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <div class="glass-card p-4">
+                            <h5 class="fw-bold text-gold mb-3"><i class="fa-solid fa-box-archive me-2"></i>Add Stock Item</h5>
+                            
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-1 fw-bold">Select Category</label>
+                                <select id="itemCategory" class="form-select input-vip" onchange="renderDynamicFields()">
+                                    <option value="">-- Choose Category --</option>
+                                    <option value="mobile">Mobile / Smartphone</option>
+                                    <option value="used_kit">Used Kit / Non-PTA</option>
+                                    <option value="smartwatch">Smartwatches & Wearables</option>
+                                    <option value="audio">Audio & Earbuds</option>
+                                    <option value="accessories">Accessories & Chargers</option>
+                                    <option value="gaming">Gaming Gear & Consoles</option>
+                                    <option value="parts">Spare Parts & LCD Displays</option>
+                                    <option value="software">Software & Box Credits</option>
+                                </select>
+                            </div>
+
+                            <div id="dynamicFieldsContainer">
+                                <p class="text-white-50 small">Category select karne par fields show honge.</p>
+                            </div>
+
+                            <div id="priceFields" style="display: none;" class="mt-3">
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="small text-white-50 mb-1 fw-bold">Cost Rate (PKR)</label>
+                                        <input type="number" id="costRate" class="form-control input-vip" placeholder="Cost">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="small text-white-50 mb-1 fw-bold">Sale Rate (PKR)</label>
+                                        <input type="number" id="saleRate" class="form-control input-vip" placeholder="Sale">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-gold-vip w-100 fw-bold py-2" onclick="saveStock()"><i class="fa-solid fa-check me-2"></i> Save To Stock</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4" style="min-height: calc(100vh - 180px);">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold text-gold m-0"><i class="fa-solid fa-warehouse me-2"></i>Stock Inventory</h5>
+                                <div class="btn-group btn-group-sm flex-wrap">
+                                    <button class="btn btn-gold-outline active" onclick="loadStock('All', event)">All</button>
+                                    <button class="btn btn-gold-outline" onclick="loadStock('mobile', event)">Mobiles</button>
+                                    <button class="btn btn-gold-outline" onclick="loadStock('used_kit', event)">Kits</button>
+                                    <button class="btn btn-gold-outline" onclick="loadStock('smartwatch', event)">Watches</button>
+                                    <button class="btn btn-gold-outline" onclick="loadStock('accessories', event)">Accessories</button>
+                                    <button class="btn btn-gold-outline" onclick="loadStock('parts', event)">Parts</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive" style="max-height: calc(100vh - 270px); overflow-y: auto;">
+                                <table class="table table-dark table-hover align-middle custom-table-vip">
+                                    <thead>
+                                        <tr>
+                                            <th>Product Title</th>
+                                            <th>Category</th>
+                                            <th>IMEI / Details</th>
+                                            <th>Cost</th>
+                                            <th>Sale Rate</th>
+                                            <th class="text-end">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventoryTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: MARKET DEMAND -->
+            <div id="marketTab" class="tab-content">
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <div class="glass-card p-4">
+                            <h5 class="fw-bold text-danger mb-3"><i class="fa-solid fa-cart-plus me-2"></i>Market Demand Entry</h5>
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-1 fw-bold">Model / Item Needed</label>
+                                <input type="text" id="marketItemInput" class="form-control input-vip" placeholder="e.g. S23 Ultra Back Glass">
+                            </div>
+                            <div class="mb-4">
+                                <label class="small text-white-50 mb-1 fw-bold">Quantity Needed</label>
+                                <input type="number" id="marketQtyInput" class="form-control input-vip" value="1">
+                            </div>
+                            <button class="btn btn-danger w-100 fw-bold py-2 shadow-sm" onclick="addMarketItem()"><i class="fa-solid fa-plus me-1"></i> Add To List</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4" style="min-height: calc(100vh - 180px);">
+                            <h5 class="fw-bold text-danger mb-3"><i class="fa-solid fa-list-check me-2"></i>Market Demand List</h5>
+                            <ul id="marketListFull" class="list-group list-group-flush bg-transparent" style="max-height: calc(100vh - 270px); overflow-y: auto;"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: REPAIR TRACKER -->
+            <div id="repairTab" class="tab-content">
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <div class="glass-card p-4">
+                            <h5 class="fw-bold text-success mb-3"><i class="fa-solid fa-wrench me-2"></i>New Repair Ticket</h5>
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-1 fw-bold">Device Model</label>
+                                <input type="text" id="repairModel" class="form-control input-vip" placeholder="e.g. iPhone 11 Pro">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-1 fw-bold">Fault Description</label>
+                                <input type="text" id="repairFault" class="form-control input-vip" placeholder="Screen Change">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small text-white-50 mb-1 fw-bold">Customer Mobile</label>
+                                <input type="text" id="repairPhone" class="form-control input-vip" placeholder="03XXXXXXXXX">
+                            </div>
+                            <div class="mb-4">
+                                <label class="small text-white-50 mb-1 fw-bold">Estimated Cost (PKR)</label>
+                                <input type="number" id="repairCost" class="form-control input-vip" placeholder="Cost">
+                            </div>
+                            <button class="btn btn-success w-100 fw-bold py-2 shadow-sm" onclick="saveRepairJob()"><i class="fa-solid fa-ticket me-1"></i> Generate Ticket</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="glass-card p-4" style="min-height: calc(100vh - 180px);">
+                            <h5 class="fw-bold text-success mb-3"><i class="fa-solid fa-screwdriver me-2"></i>Repair Lab Queue</h5>
+                            <div class="table-responsive" style="max-height: calc(100vh - 270px); overflow-y: auto;">
+                                <table class="table table-dark table-hover align-middle custom-table-vip">
+                                    <thead>
+                                        <tr>
+                                            <th>Model</th>
+                                            <th>Fault</th>
+                                            <th>Phone</th>
+                                            <th>Charges</th>
+                                            <th>Status</th>
+                                            <th class="text-end">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="repairTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: ADMIN DASHBOARD -->
+            <div id="dashboardTab" class="tab-content">
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold text-gold-glow mb-1"><i class="fa-solid fa-chart-pie me-2"></i>Executive Business Intelligence</h4>
+                            <p class="text-white-50 small m-0">Real-time asset valuation, stock distribution, and financial health.</p>
+                        </div>
+                        <span class="badge bg-gold-subtle text-gold border border-gold-subtle px-3 py-2 fw-bold"><i class="fa-solid fa-sync fa-spin me-1"></i> Live Metrics</span>
+                    </div>
+
+                    <!-- FINANCIAL CARDS -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small d-block mb-1"><i class="fa-solid fa-boxes-packing me-2 text-warning"></i>Total Stock Worth (Cost)</span>
+                                <h3 class="fw-bold text-gold-glow m-0">PKR <span id="statTotalStockValue">0</span></h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small d-block mb-1"><i class="fa-solid fa-sack-dollar me-2 text-success"></i>Expected Sales Value</span>
+                                <h3 class="fw-bold text-success m-0">PKR <span id="statExpectedSalesValue">0</span></h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small d-block mb-1"><i class="fa-solid fa-hand-holding-dollar me-2 text-info"></i>Est. Inventory Profit</span>
+                                <h3 class="fw-bold text-info m-0">PKR <span id="statEstProfit">0</span></h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small d-block mb-1"><i class="fa-solid fa-file-invoice-dollar me-2 text-danger"></i>Total Customer Udhaar</span>
+                                <h3 class="fw-bold text-danger m-0">PKR <span id="statTotalUdhaar">0</span></h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EXPANDED ITEM BREAKDOWN CARDS -->
+                    <h6 class="fw-bold text-gold border-bottom border-gold-subtle pb-2 mb-3"><i class="fa-solid fa-layer-group me-2"></i>Inventory Counts By Category</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-white-50 small d-block"><i class="fa-solid fa-mobile-screen me-2 text-warning"></i>New Mobiles</span>
+                                    <h4 class="fw-bold text-white mt-1 m-0"><span id="statMobileQty">0</span> <small class="fs-6 text-white-50">Units</small></h4>
+                                </div>
+                                <span class="badge bg-warning text-dark font-monospace">Box Packed</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-white-50 small d-block"><i class="fa-solid fa-cash-register me-2 text-info"></i>Used / Non-PTA</span>
+                                    <h4 class="fw-bold text-white mt-1 m-0"><span id="statUsedKitQty">0</span> <small class="fs-6 text-white-50">Kits</small></h4>
+                                </div>
+                                <span class="badge bg-info text-dark font-monospace">Used Kit</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-white-50 small d-block"><i class="fa-solid fa-stopwatch me-2 text-success"></i>Smartwatches</span>
+                                    <h4 class="fw-bold text-white mt-1 m-0"><span id="statWatchQty">0</span> <small class="fs-6 text-white-50">Units</small></h4>
+                                </div>
+                                <span class="badge bg-success font-monospace">Wearables</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-white-50 small d-block"><i class="fa-solid fa-headphones me-2 text-danger"></i>Accessories & Audio</span>
+                                    <h4 class="fw-bold text-white mt-1 m-0"><span id="statAccessoryQty">0</span> <small class="fs-6 text-white-50">Items</small></h4>
+                                </div>
+                                <span class="badge bg-danger font-monospace">Accessories</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OPERATIONAL METRICS -->
+                    <h6 class="fw-bold text-gold border-bottom border-gold-subtle pb-2 mb-3"><i class="fa-solid fa-sliders me-2"></i>Operational Overview</h6>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small">Total Revenue Generated</span>
+                                <h4 class="fw-bold text-gold-glow mt-1 m-0">PKR <span id="statRevenue">0</span></h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small">Total Items In Stock</span>
+                                <h4 class="fw-bold text-info mt-1 m-0"><span id="statStock">0</span> Items</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small">Market Demand Pending</span>
+                                <h4 class="fw-bold text-danger mt-1 m-0"><span id="statMarket">0</span> Items</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-black-vip rounded-4 border border-gold-subtle">
+                                <span class="text-white-50 small">Active Lab Repairs</span>
+                                <h4 class="fw-bold text-success mt-1 m-0"><span id="statRepairs">0</span> Jobs</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JS Files -->
+    <script src="renderer.js"></script>
+</body>
+</html>

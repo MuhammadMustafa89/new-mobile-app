@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #05070a;
+    --card-bg: rgba(13, 18, 28, 0.75);
+    --gold: #d97706;
+    --gold-bright: #f59e0b;
+    --gold-glow: #fbbf24;
+    --gold-shadow: rgba(245, 158, 11, 0.25);
+    --border-gold: rgba(245, 158, 11, 0.2);
+}
+
+body.bg-obsidian {
+    background-color: var(--bg-dark) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    user-select: none;
+    overflow-x: hidden;
+    color: #f1f5f9;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 280px;
+    background-color: #020305;
+    flex-shrink: 0;
+}
+
+.brand-logo-vip {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #000;
+    font-weight: 800;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 20px var(--gold-shadow);
+}
+
+.text-gold-glow {
+    color: var(--gold-glow) !important;
+    text-shadow: 0 0 12px var(--gold-shadow);
+}
+
+.border-gold-subtle {
+    border-color: var(--border-gold) !important;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #94a3b8;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: left;
+    width: 100%;
+    transition: all 0.25s ease;
+}
+
+.nav-btn:hover {
+    color: var(--gold-bright);
+    background: rgba(245, 158, 11, 0.08);
+    border-color: var(--border-gold);
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #000;
+    font-weight: 800;
+    box-shadow: 0 6px 20px var(--gold-shadow);
+}
+
+/* Frosted Glass Cards with Hover Glow */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-gold);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(245, 158, 11, 0.4);
+}
+
+.royal-badge {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid var(--border-gold);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* Custom Inputs */
+.input-vip {
+    background-color: rgba(3, 7, 13, 0.8) !important;
+    border: 1px solid var(--border-gold) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+}
+
+.input-vip:focus {
+    border-color: var(--gold-bright) !important;
+    box-shadow: 0 0 0 3px var(--gold-shadow) !important;
+}
+
+/* Live Search Box */
+.search-box-vip {
+    background-color: rgba(3, 7, 13, 0.9);
+    border: 1px solid var(--gold-bright);
+    border-radius: 14px;
+    box-shadow: 0 0 15px var(--gold-shadow);
+}
+
+.search-dropdown-vip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #090d16;
+    border: 1px solid var(--gold-bright);
+    border-radius: 14px;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+}
+
+.search-item-option {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s;
+}
+
+.search-item-option:hover {
+    background-color: rgba(245, 158, 11, 0.18);
+}
+
+/* Luxury Buttons */
+.btn-gold-vip {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.btn-gold-vip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--gold-shadow);
+    color: #000;
+}
+
+.btn-whatsapp-vip {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.btn-whatsapp-vip:hover {
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+}
+
+.btn-gold-outline {
+    border: 1px solid var(--gold-bright);
+    color: var(--gold-bright);
+    background: transparent;
+    border-radius: 12px;
+}
+
+.btn-gold-outline:hover, .btn-gold-outline.active {
+    background: var(--gold-bright);
+    color: #000;
+}
+
+.bg-black-vip {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.custom-table-vip {
+    --bs-table-bg: transparent;
+    --bs-table-color: #cbd5e1;
+}
+
+.custom-table-vip th {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.tab-content {
+    display: none !important;
+}
+
+.tab-content.active {
+    display: block !important;
+}
+
+/* HIGH-END FLOATING TOAST POPUP STYLES */
+.toast-container-vip {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast-vip {
+    min-width: 300px;
+    padding: 16px 20px;
+    background: rgba(10, 15, 26, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--gold-bright);
+    border-radius: 16px;
+    color: #fff;
+    box-shadow: 0 10px 30px var(--gold-shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: slideDownToast 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDownToast {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
